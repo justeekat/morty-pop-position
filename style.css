@@ -1,0 +1,52 @@
+* {
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.profil {
+  border: 2px solid #404040;
+  display: flex;
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+img {
+  border: 5px solid #404040;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+}
+
+.activity {
+  position: absolute;
+  border: 5px solid #404040;
+  background-color: #50f27b;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  top: 70px;
+  right: 270px;
+}
+
+.close {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #404040;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  top: 100px;
+}
