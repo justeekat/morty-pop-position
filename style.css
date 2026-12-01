@@ -1,42 +1,56 @@
 * {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  font-family: Impact, sans-serif;
+  overflow: hidden;
 }
 
 .profil {
   border: 2px solid #404040;
   display: flex;
-  border-radius: 12px;
-  position: relative;
-  display: flex;
   align-items: center;
   gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  position: relative;
+  background: white;
+  z-index: 5;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-img {
+.pp img {
   border: 5px solid #404040;
   object-fit: cover;
   object-position: top;
   border-radius: 50%;
   width: 100px;
   height: 100px;
+  transition: 0.3s;
 }
 
 .activity {
   position: absolute;
   border: 5px solid #404040;
-  background-color: #50f27b;
+  background: #50f27b;
   border-radius: 50%;
   width: 30px;
   height: 30px;
-  top: 70px;
-  right: 270px;
+  top: 85px;
+  left: 90px;
+}
+
+.text {
+  margin-right: 100px;
 }
 
 .close {
@@ -48,5 +62,378 @@ img {
   border-radius: 50%;
   width: 45px;
   height: 45px;
-  top: 100px;
+  top: -25px;
+  right: -20px;
+  background: white;
 }
+
+.chaos-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s;
+}
+
+body:has(.profil:hover) .chaos-layer {
+  opacity: 1;
+  visibility: visible;
+}
+
+body:has(.profil:hover) {
+  animation: shake 0.08s infinite;
+}
+
+body:has(.profil:hover)::before {
+  content: "";
+  position: fixed;
+  inset: -100%;
+  z-index: 0;
+  background: repeating-conic-gradient(
+    red 0deg 15deg,
+    yellow 15deg 30deg,
+    lime 30deg 45deg,
+    cyan 45deg 60deg,
+    blue 60deg 75deg,
+    magenta 75deg 90deg
+  );
+  animation: rainbow 2s linear infinite;
+}
+
+.snoop {
+  position: absolute;
+  width: 260px;
+  height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px lime) drop-shadow(0 0 30px red);
+}
+
+.snoop1 {
+  top: 5%;
+  left: -300px;
+  animation: snoop1 2.5s linear infinite;
+}
+
+.snoop2 {
+  bottom: -300px;
+  left: 25%;
+  animation: snoop2 3s linear infinite;
+}
+
+.snoop3 {
+  top: -300px;
+  right: 15%;
+  animation: snoop3 2s linear infinite;
+}
+
+.snoop4 {
+  bottom: 5%;
+  right: -300px;
+  animation: snoop4 2.5s linear infinite;
+}
+
+.gun {
+  position: absolute;
+  width: 230px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px red);
+}
+
+.gun1 {
+  top: 15%;
+  left: -250px;
+  animation: gun1 2s linear infinite;
+}
+
+.gun2 {
+  bottom: 15%;
+  right: -250px;
+  animation: gun2 2.5s linear infinite;
+}
+
+.gun3 {
+  top: 60%;
+  left: -250px;
+  animation: gun3 3s linear infinite;
+}
+
+.gun4 {
+  top: -200px;
+  right: 20%;
+  animation: gun4 2.2s linear infinite;
+}
+
+.explosion {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.explosion1 {
+  top: 5%;
+  right: 5%;
+  animation: boom 1s infinite alternate;
+}
+
+.explosion2 {
+  bottom: 0;
+  left: 5%;
+  animation: boom 1.3s infinite alternate-reverse;
+}
+
+.explosion3 {
+  top: 35%;
+  left: 35%;
+  animation: boom 0.8s infinite alternate;
+}
+
+.glasses {
+  position: absolute;
+  width: 250px;
+  height: auto;
+  top: 45%;
+  left: -300px;
+  z-index: 4;
+  animation: glasses 3s linear infinite;
+}
+
+.word {
+  position: absolute;
+  font-size: clamp(35px, 6vw, 85px);
+  color: yellow;
+  text-shadow:
+    5px 5px red,
+    -5px -5px blue,
+    0 0 30px white;
+  white-space: nowrap;
+  font-weight: 900;
+  animation: word 0.15s infinite alternate;
+}
+
+.word1 {
+  top: 10%;
+  left: 30%;
+}
+
+.word2 {
+  bottom: 10%;
+  left: 15%;
+}
+
+.word3 {
+  top: 40%;
+  right: 5%;
+}
+
+.word4 {
+  top: 65%;
+  right: 15%;
+}
+
+.word5 {
+  top: 25%;
+  left: 5%;
+}
+
+.word6 {
+  bottom: 35%;
+  left: 35%;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.35) 4px
+  );
+  opacity: 0.7;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  background: radial-gradient(transparent 30%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 17;
+  background: white;
+  opacity: 0;
+  animation: flash 0.25s infinite;
+}
+
+.profil:hover {
+  background: lime;
+  transform: scale(1.3) rotate(5deg);
+  box-shadow: 0 0 50px yellow;
+  border: 5px solid red;
+}
+
+.profil:hover .pp img {
+  filter: hue-rotate(180deg);
+  transform: rotate(360deg) scale(1.2);
+}
+
+.profil:hover .close {
+  background: red;
+  transform: rotate(720deg);
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(5px, 5px) rotate(1deg);
+  }
+  25% {
+    transform: translate(-5px, -3px) rotate(-1deg);
+  }
+  50% {
+    transform: translate(3px, -5px) rotate(1deg);
+  }
+  75% {
+    transform: translate(-3px, 5px) rotate(-1deg);
+  }
+  100% {
+    transform: translate(5px, 5px) rotate(1deg);
+  }
+}
+
+@keyframes rainbow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes snoop1 {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(150vw) rotate(720deg);
+  }
+}
+
+@keyframes snoop2 {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(-150vh) rotate(720deg);
+  }
+}
+
+@keyframes snoop3 {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(150vh) rotate(-720deg);
+  }
+}
+
+@keyframes snoop4 {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(-150vw) rotate(-720deg);
+  }
+}
+
+@keyframes gun1 {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(150vw) rotate(720deg);
+  }
+}
+
+@keyframes gun2 {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(-150vw) rotate(-720deg);
+  }
+}
+
+@keyframes gun3 {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(150vw) rotate(-720deg);
+  }
+}
+
+@keyframes gun4 {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(150vh) rotate(720deg);
+  }
+}
+
+@keyframes boom {
+  from {
+    transform: scale(0.3) rotate(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: scale(1.5) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes glasses {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(150vw) rotate(720deg);
+  }
+}
+
+@keyframes word {
+  from {
+    transform: rotate(-15deg) scale(0.8);
+  }
+  to {
+    transform: rotate(15deg) scale(1.3);
+  }
+}
+
+@keyframes flash {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body::before,
+  .chaos-layer *,
+  .profil {
+    animation: none !important;
+  }
+}
+
+/* Merci chatgpt pour l'aide pour l'effet MLG btw */
